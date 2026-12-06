@@ -1,0 +1,62 @@
+{
+  "llama_server_exe": "C:\\tools\\llama.cpp\\llama-server.exe",
+  "model_path": "C:\\models\\qwen4\\UD-IQ3_XXS\\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+  "mmproj_path": "C:\\models\\qwen4\\mmproj-F16.gguf",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "ctx_size": 32768,
+  "parallel": 1,
+  "n_gpu_layers": 99,
+  "n_cpu_moe": 28,
+  "load_mode": "mmap",
+  "lazy_mode": "on",
+  "override_tensor": "per_layer_token_embd=CPU",
+  "flash_attn": "on",
+  "mtp_enabled": false,
+  "spec_type": null,
+  "spec_draft_n_max": 3,
+  "reasoning_format": "deepseek",
+  "jinja": true,
+  "baseline_gpu": {
+    "used_mib": 3862,
+    "free_mib": 12134,
+    "total_mib": 16303
+  },
+  "baseline_ram": {
+    "total_gb": 31.76,
+    "used_gb": 12.66,
+    "available_gb": 19.1
+  },
+  "calibration_selected": {
+    "n_cpu_moe": 28,
+    "ok": true,
+    "peak_vram_used_mib": 13699,
+    "min_vram_free_mib": 2297,
+    "min_ram_avail_gb": 6.67,
+    "prompt_tps": 51.21,
+    "gen_tps": 54.85,
+    "log": "C:\\Users\\educa\\Documents\\qwen4\\logs\\calibrate_ncmoe_28.log"
+  },
+  "calibration_all": [
+    {
+      "n_cpu_moe": 24,
+      "ok": true,
+      "peak_vram_used_mib": 15291,
+      "min_vram_free_mib": 705,
+      "min_ram_avail_gb": 5.56,
+      "prompt_tps": 41.34,
+      "gen_tps": 47.77,
+      "log": "logs/calibrate_ncmoe_24.log"
+    },
+    {
+      "n_cpu_moe": 28,
+      "ok": true,
+      "peak_vram_used_mib": 13699,
+      "min_vram_free_mib": 2297,
+      "min_ram_avail_gb": 6.67,
+      "prompt_tps": 51.21,
+      "gen_tps": 54.85,
+      "log": "logs/calibrate_ncmoe_28.log"
+    }
+  ]
+}

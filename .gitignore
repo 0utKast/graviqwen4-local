@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.env
+memoria/.cache/
+*.gguf
+*.zip
+logs/
+*.log
+*.sqlite
+*.db
+benchmarks/*.png
+data/
+.pytest_cache/

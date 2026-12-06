@@ -1,0 +1,111 @@
+import { Activity, Cpu, HardDrive, Layers } from 'lucide-react';
+import type { Session, Telemetry } from '../types';
+
+interface TelemetryBarProps {
+  telemetry: Telemetry | null;
+  session: Session | null;
+  currentContextTokens: number;
+  wsConnected: boolean;
+}
+
+export function TelemetryBar({
+  telemetry,
+  session,
+  currentContextTokens,
+  wsConnected,
+}: TelemetryBarProps) {
+  const vramUsedGb =
+    telemetry?.vram_used_mib != null ? (telemetry.vram_used_mib / 1024).toFixed(2) : '--';
+  const vramTotalGb =
+    telemetry?.vram_total_mib != null ? (telemetry.vram_total_mib / 1024).toFixed(1) : '16.0';
+  const vramPct =
+    telemetry?.vram_used_mib && telemetry?.vram_total_mib
+      ? Math.min(100, Math.round((telemetry.vram_used_mib / telemetry.vram_total_mib) * 100))
+      : 0;
+
+  const ramUsed = telemetry ? telemetry.ram_used_gb.toFixed(1) : '--';
+  const ramTotal = telemetry ? telemetry.ram_total_gb.toFixed(1) : '32.0';
+  const ramAvail = telemetry ? telemetry.ram_available_gb.toFixed(1) : '--';
+  const ramPct = telemetry
+    ? Math.min(100, Math.round((telemetry.ram_used_gb / telemetry.ram_total_gb) * 100))
+    : 0;
+
+  const ctxLimit = telemetry?.ctx_size ?? 32768;
+  const ctxUsed = currentContextTokens;
+  const ctxPct = Math.min(100, Math.round((ctxUsed / Math.max(1, ctxLimit)) * 100));
+
+  return (
+    <footer className="telemetry-bar" aria-label="Telemetria del sistema">
+      <div className="telemetry-items">
+        <span className="telemetry-item">
+          <Cpu size={12} style={{ color: 'var(--accent)' }} />
+          <span>VRAM {vramUsedGb}/{vramTotalGb} GB</span>
+          <span className="meter">
+            <span
+              className={`meter-fill ${vramPct > 90 ? 'danger' : vramPct > 80 ? 'warn' : ''}`}
+              style={{ width: `${vramPct}%` }}
+            />
+          </span>
+        </span>
+
+        <span className="telemetry-item">
+          <HardDrive size={12} style={{ color: 'var(--emerald)' }} />
+          <span>
+            RAM {ramUsed}/{ramTotal} GB ({ramAvail} libre)
+          </span>
+          <span className="meter">
+            <span
+              className={`meter-fill ${
+                telemetry && telemetry.ram_available_gb < 4.0 ? 'warn' : ''
+              }`}
+              style={{ width: `${ramPct}%` }}
+            />
+          </span>
+        </span>
+
+        <span className="telemetry-item">
+          <Activity size={12} style={{ color: 'var(--amber)' }} />
+          <span>
+            {telemetry?.last_gen_tps != null ? `${telemetry.last_gen_tps} tok/s` : '-- tok/s'}
+            {telemetry?.last_prompt_tps != null ? ` (prefill ${telemetry.last_prompt_tps})` : ''}
+          </span>
+        </span>
+
+        <span
+          className="telemetry-item"
+          title={`Tokens acumulados en la sesion: ${(session?.total_prompt_tokens ?? 0).toLocaleString()}`}
+        >
+          <Layers size={12} style={{ color: 'var(--violet)' }} />
+          <span>
+            Ctx {ctxUsed.toLocaleString()}/{ctxLimit.toLocaleString()} ({ctxPct}%)
+          </span>
+        </span>
+      </div>
+
+      <div className="telemetry-items">
+        {telemetry?.llama_server_online && (
+          <span
+            className="telemetry-item"
+            style={{ color: telemetry.llama_is_processing ? 'var(--amber)' : 'var(--text-muted)' }}
+          >
+            {telemetry.llama_is_processing && (
+              <span className="pulse-dot" style={{ background: 'var(--amber)' }} />
+            )}
+            <span>{telemetry.llama_is_processing ? 'GPU: Generando' : 'GPU: Lista'}</span>
+          </span>
+        )}
+        {telemetry?.n_cpu_moe != null && (
+          <span className="telemetry-item" style={{ color: 'var(--text-muted)' }}>
+            ncmoe={telemetry.n_cpu_moe} · MTP {telemetry.mtp_enabled ? 'ON' : 'OFF'}
+          </span>
+        )}
+        <span
+          className="telemetry-item"
+          style={{ color: wsConnected ? 'var(--emerald)' : 'var(--text-muted)' }}
+        >
+          WS {wsConnected ? 'Conectado' : 'Sin sesion'}
+        </span>
+      </div>
+    </footer>
+  );
+}
