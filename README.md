@@ -111,8 +111,9 @@ Puedes ajustar la descarga parcial de capas expertos MoE a CPU (`-NCpuMoe`) y el
 # Suite de pruebas unitarias e integración del backend (sin necesidad de GPU activa)
 uv run --directory .\backend pytest -v
 
-# Prueba E2E real contra llama-server (requiere servidor en 127.0.0.1:8080)
-$env:RUN_LIVE_QWEN4 = "1"; uv run --directory .\backend pytest .\backend\tests\test_e2e_live_qwen4.py -v -s
+# Prueba E2E real: arranca su propio llama-server en el puerto 8089
+# (requiere llama.cpp, los GGUF y `pytest` en el Python del sistema; si falta, la prueba se omite)
+$env:RUN_LIVE_QWEN4 = "1"; uv run --directory .\backend pytest .\tests\test_e2e_live_qwen4.py -v -s
 
 # Comprobación TypeScript y compilación de producción del frontend
 Push-Location .\frontend; npx tsc --noEmit; if ($LASTEXITCODE -eq 0) { npm run build }; Pop-Location
