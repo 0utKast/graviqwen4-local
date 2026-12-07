@@ -4,7 +4,7 @@
 
 | Ámbito | Entradas Activas | Diario Canónico |
 | :--- | :---: | :--- |
-| `backend` | 5 (5 VERIFIED / 0 PROVISIONAL) | [`backend.md`](diarios/backend.md) |
+| `backend` | 6 (6 VERIFIED / 0 PROVISIONAL) | [`backend.md`](diarios/backend.md) |
 | `frontend` | 2 (2 VERIFIED / 0 PROVISIONAL) | [`frontend.md`](diarios/frontend.md) |
 | `inference` | 2 (2 VERIFIED / 0 PROVISIONAL) | [`inference.md`](diarios/inference.md) |
 | `infra` | 1 (1 VERIFIED / 0 PROVISIONAL) | [`infra.md`](diarios/infra.md) |
@@ -21,3 +21,4 @@
 - `QW4-EP-008` [V x1] Fuga de .venv de uv hacia subprocesos del usuario, reinicio de uv...
 - `QW4-EP-009` [V x1] Bucle repetitivo por perdida del turno user tras compactacion (hi...
 - `QW4-EP-010` [V x1] Resumen final persistido al agotar max_iterations/bucle y desacop...
+- `QW4-EP-011` [V x1] El system prompt pedia `; ... $LASTEXITCODE` y la allowlist recha...
