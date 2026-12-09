@@ -4,9 +4,9 @@
 
 Entorno de desarrollo agéntico multimodal **100 % local y sin coste por token**, impulsado por **`Qwen4-35B-A3B` (`UD-IQ3_XXS` + `mmproj-F16.gguf`)** sobre `llama.cpp` CUDA en Windows 11, con backend FastAPI + WebSocket y cabina visual ultraligera en React + TypeScript.
 
-* **Portal central — Outkast Dispatch:** [https://0utkast.github.io/](https://0utkast.github.io/)
+* **Portal central — Outkast Dispatch:** [https://videotutoriales.com/](https://videotutoriales.com/)
 * **Vídeo 4K en YouTube (explicación paso a paso + 2 pruebas reales):** [https://youtu.be/FlAcvQ-Yep0](https://youtu.be/FlAcvQ-Yep0)
-* **Noticia y resumen bilingüe en La Central:** [https://0utkast.github.io/posts/graviqwen4-agente-local.html](https://0utkast.github.io/posts/graviqwen4-agente-local.html)
+* **Noticia y resumen bilingüe en La Central:** [https://videotutoriales.com/posts/graviqwen4-agente-local.html](https://videotutoriales.com/posts/graviqwen4-agente-local.html)
 * **Repositorio de demostración (clonado y levantado en el vídeo):** [0utKast/oreilly-pulse-webgpu](https://github.com/0utKast/oreilly-pulse-webgpu)
 
 ---
@@ -135,4 +135,4 @@ Push-Location .\frontend; npx tsc --noEmit; if ($LASTEXITCODE -eq 0) { npm run b
 
 ## Licencia
 
-Distribuido bajo licencia **MIT** ([LICENSE](LICENSE)). Si construyes herramientas o flujos encima, recuerda enlazar al repositorio y al portal central [Outkast Dispatch](https://0utkast.github.io/).
+Distribuido bajo licencia **MIT** ([LICENSE](LICENSE)). Si construyes herramientas o flujos encima, recuerda enlazar al repositorio y al portal central [Outkast Dispatch](https://videotutoriales.com/).
