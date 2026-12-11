@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import functools
 import io
 import json
 import os
@@ -16,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from app.config import Settings
 from app.main import create_app
+from app.tools import execute_powershell_command
 
 
 pytestmark = pytest.mark.skipif(
@@ -104,6 +106,11 @@ def make_4k_traceback_png() -> bytes:
 
 
 async def test_live_qwen4_agent_fixes_bug_runs_pytest_and_reads_4k_image(tmp_path: Path) -> None:
+    # El agente ejecuta `python -m pytest` con el entorno del usuario, no con el .venv del backend.
+    code, _out, _err = execute_powershell_command(tmp_path, ".", "python -m pytest --version", timeout_s=30)
+    if code != 0:
+        pytest.skip("El `python` del PATH no tiene pytest (python -m pip install pytest): el agente no podria validar su arreglo.")
+
     profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
     proc, log_file = start_live_llama_server(profile)
     try:
@@ -129,6 +136,9 @@ async def test_live_qwen4_agent_fixes_bug_runs_pytest_and_reads_4k_image(tmp_pat
             profile=profile,
         )
         app = create_app(settings=cfg)
+        # Aqui nadie aprueba a mano: un comando fuera de la allowlist debe fallar en segundos, no tras 10 min.
+        approvals = app.state.approvals
+        approvals.wait_for_command = functools.partial(approvals.wait_for_command, timeout_s=15.0)
 
         transport = httpx.ASGITransport(app=app)
         async with httpx.AsyncClient(transport=transport, base_url="http://testserver", timeout=240.0) as client:
