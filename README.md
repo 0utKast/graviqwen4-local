@@ -32,10 +32,10 @@ Trabajar con **agentes de programación** integrados en el proyecto multiplica l
   - Árbol real del proyecto con lectura directa en el visor, sesiones aisladas con modo/esfuerzo/tokens y planes arquitectónicos guardados por el agente.
 - **Área central de chat multimodal:**
   - Barra de fase en tiempo real (`Procesando contexto`, `Razonando`, `Generando llamada a herramienta`, `Esperando tu aprobación`).
-  - Bloques desplegables de **`Pensamiento`**, tarjetas colapsables de herramientas (`ok` / `error`) y compactación automática de contexto largo.
+  - Bloques desplegables de **`Pensamiento`**, tarjetas colapsables de herramientas (`ok` / `error`), bloques de código/comandos con botón **`Copiar`** en un clic y compactación automática de contexto largo.
   - Caja de entrada con **`Ctrl+V` / arrastrar o `Adjuntar`** capturas 4K y vídeos cortos (redimensionado automático a 1280 px o casilla **`Resolución original`**), **`Auto lectura`**, selector de **`Pensamiento`** (`off`, `low`, `high`, `xhigh`) y **`Detener`**.
 - **Panel derecho (`Aprobaciones y Diffs` y `Visor`):**
-  - Tarjetas de comandos PowerShell con **`Rechazar` / `Ejecutar`** y salida completa + código de retorno.
+  - Tarjetas de comandos PowerShell con botón **`Copiar`** rápido, **`Rechazar` / `Ejecutar`** y salida completa + código de retorno.
   - Diffs unificados línea a línea (`+` verde / `-` rojo) con **`Descartar` / `Aplicar diff`** y botón **`Revertir`** para deshacer cambios aplicados en un clic.
 - **Barra inferior de telemetría:**
   - Medidores reales de **VRAM**, **RAM libre**, velocidad en **tokens/s** (`prefill` + generación), ocupación exacta de la **ventana de contexto** (`Ctx / 32.768`), actividad viva de GPU (`GPU: Generando` / `GPU: Lista`), perfil `--n-cpu-moe` / `MTP` y estado **WebSocket**.

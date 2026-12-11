@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import {
   Brain,
   CheckCircle2,
@@ -17,6 +15,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { CopyButton, MarkdownWithCopy } from './MarkdownWithCopy';
 import type {
   AgentMode,
   Attachment,
@@ -110,6 +109,18 @@ function ToolCallCard({
     }
   }
 
+  let commandText: string | null = null;
+  if (name === 'run_command') {
+    try {
+      const parsedArgs = JSON.parse(argsText) as { command?: unknown };
+      if (typeof parsedArgs.command === 'string' && parsedArgs.command.trim()) {
+        commandText = parsedArgs.command;
+      }
+    } catch {
+      commandText = null;
+    }
+  }
+
   return (
     <div className="tool-box">
       <button type="button" className="tool-toggle" onClick={() => setOpen((v) => !v)}>
@@ -139,7 +150,25 @@ function ToolCallCard({
       </button>
       {open && (
         <div className="tool-body">
-          <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>Argumentos:</div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              marginBottom: '4px',
+            }}
+          >
+            <span style={{ color: 'var(--text-muted)' }}>Argumentos:</span>
+            {commandText && (
+              <CopyButton
+                text={commandText}
+                label="Copiar comando"
+                title="Copiar comando PowerShell"
+                compact
+              />
+            )}
+          </div>
           <div>{argsText}</div>
           {outputText && (
             <>
@@ -363,7 +392,7 @@ export function ChatPane({
 
                     {m.content && (
                       <div className="markdown-body">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                        <MarkdownWithCopy content={m.content} />
                       </div>
                     )}
                   </div>
@@ -417,7 +446,7 @@ export function ChatPane({
 
                   {streamContent && (
                     <div className="markdown-body">
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{streamContent}</ReactMarkdown>
+                      <MarkdownWithCopy content={streamContent} />
                     </div>
                   )}
                 </div>

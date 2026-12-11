@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import {
   Check,
   Eye,
@@ -9,6 +7,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
+import { CopyButton, MarkdownWithCopy } from './MarkdownWithCopy';
 import type {
   CommandApproval,
   DecisionType,
@@ -124,7 +123,10 @@ export function ContextPanel({
                   <Terminal size={14} />
                   <span>Aprobar comando PowerShell</span>
                 </span>
-                <span className="pill">{cmd.cwd_rel}</span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <CopyButton text={cmd.command} label="Copiar" title="Copiar comando PowerShell" compact />
+                  <span className="pill">{cmd.cwd_rel}</span>
+                </div>
               </div>
               <div className="mono-block">{cmd.command}</div>
               <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
@@ -228,13 +230,16 @@ export function ContextPanel({
                     {cmd.command}
                   </span>
                 </span>
-                <span
-                  className={`pill ${
-                    cmd.exit_code === 0 ? 'online' : cmd.status === 'rejected' || (cmd.exit_code ?? 0) !== 0 ? 'offline' : ''
-                  }`}
-                >
-                  {cmd.status === 'executed' ? `exit ${cmd.exit_code}` : cmd.status}
-                </span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                  <CopyButton text={cmd.command} label="Copiar" title="Copiar comando PowerShell" compact />
+                  <span
+                    className={`pill ${
+                      cmd.exit_code === 0 ? 'online' : cmd.status === 'rejected' || (cmd.exit_code ?? 0) !== 0 ? 'offline' : ''
+                    }`}
+                  >
+                    {cmd.status === 'executed' ? `exit ${cmd.exit_code}` : cmd.status}
+                  </span>
+                </div>
               </div>
               {(cmd.stdout || cmd.stderr) && (
                 <div className="mono-block">
@@ -270,7 +275,7 @@ export function ContextPanel({
                 <span className="pill">{viewer.artifact.filename}</span>
               </div>
               <div className="action-card markdown-body">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{viewer.artifact.content}</ReactMarkdown>
+                <MarkdownWithCopy content={viewer.artifact.content} />
               </div>
             </>
           )}
